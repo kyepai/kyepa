@@ -120,8 +120,15 @@ Site assets sit flat at the repo root (`logo.svg`, `Portrait2.jpg`,
 - `book-covers/` — the five cover images actually used by the Reading List
   modal, with short filenames (`hwt.jpg`, `tes.jpg`, …).
 - `assets/mgw/` — campaign image slots.
-- `assets/styling/` — image slots for the styling page. Does not exist yet:
-  every slot on that page currently renders a labelled placeholder.
+- `assets/styling/` — images for the styling page: the hero, the suit-look
+  shot and the reel poster. Slots with no file render a labelled placeholder.
+- `assets/case-studies/` — the SAFE Harbour seal and the Call Time logo for
+  the homepage carousel, each as a 900x900 master and a 400x400 default
+  (`srcset` picks). **Use them exactly as they are** — no recolouring,
+  cropping the round badge square, redrawing, or adding glows or shadows.
+  See `docs/logo-sampler.pdf` for the sizes, the pairing rules and the
+  agreed alt text. SureShore Bet has no logo yet, so its slide renders a
+  typographic panel instead of requesting a missing file.
 
 Some files at the root are **not referenced by the site** and should be left
 alone: `portrait.jpg`, `Kyle_Patrick_CV_2026.pdf`, and the `book covers/`

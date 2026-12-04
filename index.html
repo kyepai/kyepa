@@ -152,40 +152,138 @@
       </div>
     </dialog>
 
-    <!-- TODO(Kyle): placeholder peer testimonials, hidden from public view until real
-         client testimonials and photos are ready — uncomment to bring back live
-    <section class="testimonials" aria-label="Testimonials">
-      <div class="testimonial-tile fade">
-        <div class="testimonial-photo" aria-hidden="true">JM</div>
-        <p class="testimonial-quote">
-          "Working with him completely reshaped how I move through stress."
-        </p>
-        <p class="testimonial-name">Jordan M. <span>— peer, movement coach</span></p>
+    <!-- Case Studies carousel.
+
+         This replaces the peer-testimonial reel that was parked here, commented
+         out, since it was a placeholder. That reel was a static flex strip with
+         a 3D tilt, not a carousel — there were no slides to reuse — so the
+         mechanics below are new. What is carried over is its look: the panel
+         shadows, the type scale, and the initials-tile pattern, which became
+         the fallback panel.
+
+         How it works: .cs-track is a CSS scroll-snap strip. That one line does
+         the hard part — it gives swipe on a phone for free and still works with
+         JavaScript switched off. script.js layers the arrows, dots and arrow-key
+         support on top, and only reveals the arrows once it has run, so nobody
+         is left tapping buttons that cannot do anything. -->
+    <section class="case-studies" id="case-studies"
+             aria-roledescription="carousel" aria-labelledby="case-studies-title">
+      <h2 id="case-studies-title">Case Studies</h2>
+      <p class="case-studies-sub">Life Experience Design, applied.</p>
+
+      <!-- tabindex="0" because a scrolling box has to be reachable by keyboard.
+           aria-live tells a screen reader to read the new slide after a move. -->
+      <div class="cs-track" id="cs-track" tabindex="0"
+           aria-live="polite" aria-label="Case studies, 3 slides">
+
+        <article class="cs-slide" role="group" aria-roledescription="slide"
+                 aria-label="1 of 3: SAFE Harbour">
+          <figure class="cs-figure">
+            <img class="cs-mark"
+                 src="assets/case-studies/safe-harbour-seal-400.png"
+                 srcset="assets/case-studies/safe-harbour-seal-400.png 400w,
+                         assets/case-studies/safe-harbour-seal.png 900w"
+                 sizes="(max-width: 600px) 160px, 240px"
+                 width="240" height="240" loading="lazy" decoding="async"
+                 alt="SAFE Harbour seal: a brown pelican sheltering a seal under its wing.">
+            <!-- Shown only if the image fails. The name is already in the
+                 heading beside it, so this panel is decorative. -->
+            <div class="cs-fallback" aria-hidden="true">SAFE Harbour</div>
+          </figure>
+          <div class="cs-copy">
+            <p class="cs-kicker">Hospitality sensibility training · Kyepa proof-of-concept</p>
+            <h3 class="cs-title">SAFE Harbour</h3>
+            <p class="cs-tagline">“Every guest. Every table. Every time.”</p>
+            <p class="cs-subline">Courtesy, without exception.</p>
+            <p class="cs-summary">
+              Sensibility training for front-of-house and wait staff on Sint
+              Maarten, with priority for tourist-facing venues. Venues that
+              complete it earn a yearly SAFE Harbour seal in partnership with
+              SAFE SxM, so guests can see which places are trained. The aim is
+              to give venues a reason to join, not to shut anyone out. It
+              includes a community-reviewed reporting portal, and guest
+              shout-outs that turn into course discounts.
+            </p>
+            <p class="cs-badge cs-badge--pilot">Pilot · recruiting 3–5 local businesses</p>
+          </div>
+        </article>
+
+        <article class="cs-slide" role="group" aria-roledescription="slide"
+                 aria-label="2 of 3: Call Time">
+          <figure class="cs-figure">
+            <img class="cs-mark"
+                 src="assets/case-studies/call-time-logo-400.png"
+                 srcset="assets/case-studies/call-time-logo-400.png 400w,
+                         assets/case-studies/call-time-logo.png 900w"
+                 sizes="(max-width: 600px) 160px, 240px"
+                 width="240" height="240" loading="lazy" decoding="async"
+                 alt="Call Time logo: an anchor wearing a bow tie.">
+            <div class="cs-fallback" aria-hidden="true">Call Time</div>
+          </figure>
+          <div class="cs-copy">
+            <p class="cs-kicker">Service &amp; etiquette programme · Omax Aspirations Foundation</p>
+            <h3 class="cs-title">Call Time</h3>
+            <!-- TODO(Kyle): this tagline comes from the logo sampler, not from
+                 your brief. Keep it or cut it — the slide reads fine either
+                 way, but the pair looks best when both carry one. -->
+            <p class="cs-tagline">“Every call. On time. Every time.”</p>
+            <p class="cs-summary">
+              Fine-dining service and etiquette training to top-tier
+              international standards, built to open megayacht and charter
+              careers to local talent. It includes a punctuality logbook, four
+              “Call Time Standards” sessions, and graduates who pay it forward
+              to the next cohort. It is designed to run alongside SAFE Harbour.
+            </p>
+            <p class="cs-badge cs-badge--development">In development · training partners in talks</p>
+          </div>
+        </article>
+
+        <article class="cs-slide" role="group" aria-roledescription="slide"
+                 aria-label="3 of 3: SureShore Bet">
+          <!-- No logo exists yet, so this figure is the typographic panel from
+               the start rather than an image that would fail.
+               TODO(Kyle): drop assets/case-studies/sureshore-bet.png in and
+               swap this for an <img> matching the two above. -->
+          <figure class="cs-figure cs-figure--fallback">
+            <div class="cs-fallback" aria-hidden="true">SureShore Bet</div>
+          </figure>
+          <div class="cs-copy">
+            <p class="cs-kicker">Product &amp; service design · financial sector concept</p>
+            <h3 class="cs-title">SureShore Bet</h3>
+            <p class="cs-summary">
+              A bank-linked, overseen package that supports the local gaming
+              economy sustainably. It routes a share of each use to a cause the
+              user chooses and to the Omax Aspirations Foundation. Its
+              money-flow data can inform a smarter gambling-addiction strategy.
+            </p>
+            <p class="cs-badge cs-badge--concept">Concept · in conversation</p>
+          </div>
+        </article>
+
       </div>
-      <div class="testimonial-tile">
-        <div class="testimonial-photo" aria-hidden="true">AL</div>
-        <p class="testimonial-quote">
-          "Equal parts choreographer, therapist, and hype man. Rare combination."
-        </p>
-        <p class="testimonial-name">Aline L. <span>— peer, UX designer</span></p>
-      </div>
-      <div class="testimonial-tile">
-        <div class="testimonial-photo" aria-hidden="true">TR</div>
-        <p class="testimonial-quote">
-          "I walked in stuck. I walked out with an actual plan for my body
-          and my head."
-        </p>
-        <p class="testimonial-name">Theo R. <span>— peer, dancer</span></p>
-      </div>
-      <div class="testimonial-tile fade">
-        <div class="testimonial-photo" aria-hidden="true">SK</div>
-        <p class="testimonial-quote">
-          "The kind of feedback that actually changes how you carry yourself."
-        </p>
-        <p class="testimonial-name">Sam K. <span>— peer, CBT practitioner</span></p>
+
+      <!-- Hidden until script.js adds .cs-ready to the section, so these never
+           appear as buttons that do nothing. -->
+      <div class="cs-controls">
+        <button type="button" class="cs-arrow" id="cs-prev"
+                aria-label="Previous case study" aria-controls="cs-track">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="cs-dots" id="cs-dots"></div>
+        <button type="button" class="cs-arrow" id="cs-next"
+                aria-label="Next case study" aria-controls="cs-track">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
       </div>
     </section>
-    -->
 
 
     <div class="section-break section-break--trigger" id="movement-trigger"

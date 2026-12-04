@@ -248,3 +248,118 @@ if (homeStylingMount && stylingOffers && stylingOffers.items) {
   homeStylingMount.appendChild(list);
   homeStylingMount.appendChild(more);
 }
+
+// Case Studies carousel.
+//
+// The sliding itself is CSS (scroll-snap on .cs-track), so swiping already
+// works before any of this runs — and still works if this never runs. What
+// follows only adds the arrows, the dots and the arrow keys on top, which is
+// why the controls stay hidden until the very end of this block.
+const csTrack = document.getElementById("cs-track");
+const csSection = document.getElementById("case-studies");
+
+if (csTrack && csSection) {
+  const csSlides = Array.from(csTrack.querySelectorAll(".cs-slide"));
+  const csPrev = document.getElementById("cs-prev");
+  const csNext = document.getElementById("cs-next");
+  const csDotsBox = document.getElementById("cs-dots");
+
+  // Someone who has asked their system to reduce motion gets an instant jump
+  // instead of a glide. Read fresh each time, since the setting can change
+  // while the page is open.
+  function csSmooth() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+  }
+
+  // Which slide is showing? Whichever one starts closest to the left edge of
+  // the scrolling box. Reading the scroll position rather than storing an
+  // index means a swipe and a button press can never disagree.
+  function csCurrentIndex() {
+    let best = 0;
+    let bestGap = Infinity;
+    csSlides.forEach((slide, i) => {
+      const gap = Math.abs(slide.offsetLeft - csTrack.scrollLeft);
+      if (gap < bestGap) {
+        bestGap = gap;
+        best = i;
+      }
+    });
+    return best;
+  }
+
+  function csGoTo(index) {
+    const clamped = Math.max(0, Math.min(csSlides.length - 1, index));
+    csTrack.scrollTo({ left: csSlides[clamped].offsetLeft, behavior: csSmooth() });
+  }
+
+  // Build one dot per slide. Done here rather than in the HTML so the dots
+  // can never fall out of step with the number of slides.
+  const csDots = csSlides.map((slide, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "cs-dot";
+    // The slide's own aria-label reads "1 of 3: SAFE Harbour"; take the name.
+    const name = (slide.getAttribute("aria-label") || "").split(": ").pop();
+    dot.setAttribute("aria-label", "Go to " + name);
+    dot.addEventListener("click", () => csGoTo(i));
+    csDotsBox.appendChild(dot);
+    return dot;
+  });
+
+  function csSync() {
+    const current = csCurrentIndex();
+    csDots.forEach((dot, i) => {
+      // aria-current, not aria-selected: these are buttons, not tabs.
+      if (i === current) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    csPrev.disabled = current === 0;
+    csNext.disabled = current === csSlides.length - 1;
+  }
+
+  // Scroll fires many times per swipe, so the sync is held until the browser
+  // is about to paint. Without this it would run on every pixel moved.
+  let csPending = false;
+  csTrack.addEventListener("scroll", () => {
+    if (csPending) return;
+    csPending = true;
+    window.requestAnimationFrame(() => {
+      csPending = false;
+      csSync();
+    });
+  }, { passive: true });
+
+  csPrev.addEventListener("click", () => csGoTo(csCurrentIndex() - 1));
+  csNext.addEventListener("click", () => csGoTo(csCurrentIndex() + 1));
+
+  // Left/right move one whole slide. preventDefault stops the browser's own
+  // scroll-by-a-nudge, which fights the snapping and lands between slides.
+  csTrack.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      csGoTo(csCurrentIndex() - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      csGoTo(csCurrentIndex() + 1);
+    }
+  });
+
+  // If a logo is missing or fails to load, show the typographic panel instead
+  // of a broken-image icon. The `complete && naturalWidth === 0` check catches
+  // an image that already failed before this script ran.
+  csTrack.querySelectorAll(".cs-mark").forEach((img) => {
+    function useFallback() {
+      const figure = img.closest(".cs-figure");
+      if (figure) figure.classList.add("cs-figure--fallback");
+    }
+    img.addEventListener("error", useFallback);
+    if (img.complete && img.naturalWidth === 0) useFallback();
+  });
+
+  // Only now are the controls worth showing.
+  csSection.classList.add("cs-ready");
+  csSync();
+  window.addEventListener("resize", csSync);
+}
