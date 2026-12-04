@@ -103,6 +103,17 @@ manager, framework, or test suite**.
   quotes "Notify Me"), the quote matches the button exactly. The campaign
   in `mgw/` is out of scope: its CTAs are campaign-voiced and one is
   deliberately shouted.
+- **The Chamber of Commerce registration is in every footer, and only
+  partly.** KYEPA is a sole proprietorship registered at the St. Maarten
+  Chamber of Commerce & Industry under no. 33425 (established 31 October
+  2026, registered 17 November 2026), activity category Public Relations
+  Consultancy (7414). The footers carry the trade name, the legal form and
+  the number — enough to show the business is real. They deliberately do
+  **not** carry the registered address, which is Kyle's home, nor his date
+  of birth or full legal name, which the excerpt lists but which prove
+  nothing a visitor needs. Don't add those without Kyle asking. The number
+  also appears as `identifier` on the provider in the structured data on
+  `/styling/` and `/weddings/`.
 - **Forms post off-site or not at all.** There is no server and no build
   step, so no environment variable can ever be substituted in. The waitlist
   form in `styling/` posts to a public Formspree endpoint committed in the

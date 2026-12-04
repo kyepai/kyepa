@@ -1071,6 +1071,17 @@ body {
   color: rgba(207, 207, 207, 0.7);
 }
 
+/* Chamber of Commerce registration, under the credit line. Same colour as
+   the credit (6.66:1 on black, so it still passes AA at this size) and a
+   touch smaller, because it is reference information rather than voice. */
+.site-footer-reg {
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: rgba(207, 207, 207, 0.7);
+}
+
 /* --------------------------------------------------------------------------
    "The frank version" feature plate
    --------------------------------------------------------------------------

@@ -551,7 +551,16 @@ function injectStructuredData() {
       jobTitle: "Life Experience Designer",
       url: "https://kyepa.com/",
       email: `mailto:${CFG.CONTACT_EMAIL || "info@kyepa.com"}`,
-      sameAs: [`https://www.instagram.com/${CFG.INSTAGRAM_HANDLE || "kye_pa"}`]
+      sameAs: [`https://www.instagram.com/${CFG.INSTAGRAM_HANDLE || "kye_pa"}`],
+      /* KYEPA is a sole proprietorship, so the person and the registered
+         business are the same legal entity — which is why the Chamber
+         number sits on the provider rather than on a separate Organization.
+         It helps a search engine tell this Kyle Patrick from any other. */
+      identifier: {
+        "@type": "PropertyValue",
+        name: "St. Maarten Chamber of Commerce & Industry",
+        value: "33425"
+      }
     },
     areaServed: [
       { "@type": "Place", name: "Saint-Martin" },
