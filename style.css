@@ -1324,6 +1324,19 @@ body {
   text-align: center;
 }
 
+/* Short display lines get balanced wrapping: the browser evens the lines out
+   instead of filling the first one and leaving a single word stranded on the
+   second. It is a progressive enhancement — anything that does not support it
+   simply wraps as before, which is why the taglines ALSO bind their phrases
+   with non-breaking spaces in the markup. Belt and braces, deliberately. */
+.cs-title,
+.cs-tagline,
+.cs-subline,
+.cs-kicker,
+.cs-badge {
+  text-wrap: balance;
+}
+
 .content .cs-kicker {
   font-size: 0.7rem;
   font-weight: 600;
