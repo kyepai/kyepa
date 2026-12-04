@@ -1212,7 +1212,7 @@ body {
      each slide's offsetLeft and scroll to it exactly. */
   position: relative;
   display: flex;
-  gap: 1.25rem;
+  gap: 0.75rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -1232,7 +1232,12 @@ body {
 
 /* ---- One slide ---- */
 .cs-slide {
-  flex: 0 0 100%;
+  /* Narrower than the screen on purpose. The sliver of the next slide at the
+     edge is the whole point: it is what tells a thumb there is more to swipe
+     to. A slide at 100% looks like a panel, not a carousel.
+     84 + 8 + 8 = 100, so the first and last slides can still sit centred —
+     see the margins below. */
+  flex: 0 0 84%;
   scroll-snap-align: center;
   display: flex;
   flex-direction: column;
@@ -1244,6 +1249,30 @@ body {
      sit on the background video. */
   background: #111111;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4), 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Without these the first and last slide can never centre: there is nothing
+   to scroll past them. Done with margins rather than padding on the track,
+   because trailing padding on a horizontal scroller is unreliable. */
+.cs-slide:first-child {
+  margin-inline-start: 8%;
+}
+
+.cs-slide:last-child {
+  margin-inline-end: 8%;
+}
+
+/* The slides either side of the middle are held back, the way the parked
+   reel faded its outer tiles. Guarded behind .cs-ready, which only JavaScript
+   adds — otherwise a visitor with JS off would get three dimmed slides and no
+   way to light one up. */
+.cs-ready .cs-slide {
+  opacity: 0.4;
+  transition: opacity 0.35s ease;
+}
+
+.cs-ready .cs-slide--active {
+  opacity: 1;
 }
 
 /* ---- The mark ---- */
@@ -1375,7 +1404,11 @@ body {
 }
 
 .cs-arrow {
-  /* 44px is the minimum comfortable tap target on a phone. */
+  /* Hidden on a phone: there, swiping is the interaction, and two buttons
+     invite tapping instead. The dots stay visible, so every slide is still
+     reachable with a tap by anyone who cannot swipe. Restored at 48rem. */
+  display: none;
+  /* 44px is the minimum comfortable tap target. */
   width: 44px;
   height: 44px;
   display: inline-flex;
@@ -1439,15 +1472,36 @@ body {
 /* From 48rem the mark and the copy sit side by side, and the copy stops
    being centred — the same layout for every slide, as the sampler asks. */
 @media (min-width: 48rem) {
+  .cs-track {
+    gap: 1.25rem;
+  }
+
+  /* One full-width slide again. There is no thumb here, so the peek earns
+     less than the extra room for the mark-beside-copy layout. */
   .cs-slide {
+    flex: 0 0 100%;
     flex-direction: row;
     align-items: center;
     gap: 2.5rem;
     padding: 2.5rem;
   }
 
+  .cs-slide:first-child,
+  .cs-slide:last-child {
+    margin-inline: 0;
+  }
+
+  /* Nothing to dim when only one slide is on screen. */
+  .cs-ready .cs-slide {
+    opacity: 1;
+  }
+
   .cs-copy {
     text-align: left;
+  }
+
+  .case-studies.cs-ready .cs-arrow {
+    display: inline-flex;
   }
 }
 

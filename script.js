@@ -273,14 +273,25 @@ if (csTrack && csSection) {
       : "smooth";
   }
 
-  // Which slide is showing? Whichever one starts closest to the left edge of
-  // the scrolling box. Reading the scroll position rather than storing an
-  // index means a swipe and a button press can never disagree.
+  // Where the middle of the scrolling box currently is.
+  function csViewCentre() {
+    return csTrack.scrollLeft + csTrack.clientWidth / 2;
+  }
+
+  // Which slide is showing? Whichever one's middle is nearest the middle of
+  // the box. Measuring centres rather than left edges is what makes the
+  // peeking layout work: on a phone the slide is 84% wide and sits centred,
+  // so its left edge is nowhere near the left edge of the track.
+  //
+  // Reading the live scroll position rather than storing an index means a
+  // swipe and a button press can never disagree about where we are.
   function csCurrentIndex() {
+    const centre = csViewCentre();
     let best = 0;
     let bestGap = Infinity;
     csSlides.forEach((slide, i) => {
-      const gap = Math.abs(slide.offsetLeft - csTrack.scrollLeft);
+      const slideCentre = slide.offsetLeft + slide.offsetWidth / 2;
+      const gap = Math.abs(slideCentre - centre);
       if (gap < bestGap) {
         bestGap = gap;
         best = i;
@@ -291,7 +302,13 @@ if (csTrack && csSection) {
 
   function csGoTo(index) {
     const clamped = Math.max(0, Math.min(csSlides.length - 1, index));
-    csTrack.scrollTo({ left: csSlides[clamped].offsetLeft, behavior: csSmooth() });
+    const slide = csSlides[clamped];
+    // Centre the slide rather than left-align it, so this lands exactly where
+    // scroll-snap wants it. Aim at the left edge instead and the browser
+    // would snap again straight afterwards, which reads as a double-jump.
+    // scrollTo clamps a negative or over-long value by itself.
+    const left = slide.offsetLeft - (csTrack.clientWidth - slide.offsetWidth) / 2;
+    csTrack.scrollTo({ left: left, behavior: csSmooth() });
   }
 
   // Build one dot per slide. Done here rather than in the HTML so the dots
@@ -310,6 +327,11 @@ if (csTrack && csSection) {
 
   function csSync() {
     const current = csCurrentIndex();
+    // The slide in the middle is at full strength; its neighbours, which show
+    // only as a sliver at the screen edge, are dimmed by the stylesheet.
+    csSlides.forEach((slide, i) => {
+      slide.classList.toggle("cs-slide--active", i === current);
+    });
     csDots.forEach((dot, i) => {
       // aria-current, not aria-selected: these are buttons, not tabs.
       if (i === current) dot.setAttribute("aria-current", "true");
