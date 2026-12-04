@@ -1371,6 +1371,10 @@ body {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+  /* Centred and given room, because the Call Time badge runs to two lines.
+     The 999px radius still works there — it just reads as a taller capsule. */
+  text-align: center;
+  line-height: 1.4;
 }
 
 .content .cs-badge--pilot {
