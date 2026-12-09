@@ -520,6 +520,11 @@ window.STYLING_CONFIG = {
          appears here automatically, in the same order. This is only the
          extra choice tacked on the end. Set to "" to drop it. */
       interestFallback: "Not sure yet",
+      /* The last choice in the dropdown, for anyone whose answer is not on
+         the list. Picking it reveals the box below. Set to "" to drop it. */
+      interestOther: "Something else…",
+      interestOtherLabel: "What are you after?",
+      interestOtherHint: "Name it in your own words — a few words is plenty.",
       /* Only shown when a name-your-price offer is selected above. */
       priceLabel: "What would you pay for it?",
       priceHint:

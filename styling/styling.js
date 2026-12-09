@@ -652,8 +652,8 @@ function field(id, labelText, control, hint, extraClass = "") {
    dropdown entry that does not exist. */
 function interestChoices(w) {
   const names = ((S.offers || {}).items || []).map((o) => o.name).filter(Boolean);
-  const fallback = w.interestFallback || "";
-  return fallback ? names.concat([fallback]) : names;
+  const extras = [w.interestFallback, w.interestOther].filter(Boolean);
+  return names.concat(extras);
 }
 
 function selectField(id, name, options, required = true) {
@@ -731,6 +731,16 @@ function buildWaitlist() {
   const priceField = field("sl-price", w.priceLabel || "What would you pay?",
     priceInput, w.priceHint, "styling-field--wide");
 
+  /* "Something else…". Hidden until it is chosen, so the form does not ask
+     a question of people who already found their answer in the list. */
+  const otherInput = el("input", {
+    type: "text", id: "sl-interest-other", name: "interest_other",
+    autocomplete: "off"
+  });
+  const otherField = field("sl-interest-other",
+    w.interestOtherLabel || "What are you after?",
+    otherInput, w.interestOtherHint, "styling-field--wide");
+
   const consentInput = el("input", {
     type: "checkbox", id: "sl-consent", name: "consent", required: "", value: "yes"
   });
@@ -764,6 +774,8 @@ function buildWaitlist() {
     // one alone on its row, and these are the two worth the space.
     field("sl-interest", w.interestLabel || "Interested in", interestSelect, null,
       "styling-field--wide"),
+    // Both of these sit directly under the choice that reveals them.
+    otherField,
     priceField,
     field("sl-goal", w.goalLabel || "Occasion or goal", goalInput, w.goalHint,
       "styling-field--wide"),
@@ -795,8 +807,24 @@ function buildWaitlist() {
     priceField.hidden = !ask;
     if (!ask) priceInput.value = "";
   }
+  /* Same shape as syncPriceQuestion. The `required` flag is toggled with
+     the field, not left on: a hidden input that is still required blocks
+     submission with a validation message the visitor cannot see. */
+  function syncOtherQuestion() {
+    const ask = !!w.interestOther && interestSelect.value === w.interestOther;
+    otherField.hidden = !ask;
+    if (ask) {
+      otherInput.setAttribute("required", "");
+    } else {
+      otherInput.removeAttribute("required");
+      otherInput.value = "";
+    }
+  }
+
   interestSelect.addEventListener("change", syncPriceQuestion);
+  interestSelect.addEventListener("change", syncOtherQuestion);
   syncPriceQuestion();
+  syncOtherQuestion();
 
   if (endpoint) {
     form.addEventListener("submit", (event) => {
@@ -841,6 +869,8 @@ function buildWaitlist() {
         `${w.locationLabel} ${data.get("location") || ""}`,
         `${w.preparingLabel}: ${data.get("preparing") || ""}`,
         `${w.interestLabel}: ${data.get("interest") || ""}`,
+        ...(data.get("interest_other")
+          ? [`${w.interestOtherLabel} ${data.get("interest_other")}`] : []),
         ...(data.get("price_suggestion")
           ? [`${w.priceLabel} ${data.get("price_suggestion")}`] : []),
         `${w.goalLabel} ${data.get("goal") || ""}`

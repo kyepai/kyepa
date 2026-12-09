@@ -71,7 +71,10 @@ A price with no digits in it ("Price TBC", "Ask me") is simply published
 without a price in the structured data, rather than guessing a number.
 
 The **"Interested in"** dropdown on the form is built from these offer
-names automatically, plus `waitlist.interestFallback` on the end. Add an
+names automatically, plus `waitlist.interestFallback` ("Not sure yet") and
+`waitlist.interestOther` ("Something else…") on the end. Choosing that last
+one reveals a text box so the visitor can name what they are after in their
+own words; it arrives in the enquiry under `interestOtherLabel`. Add an
 offer and it appears in the dropdown in the same order — there is no second
 list to keep in sync, which is what stopped two offers' buttons from
 preselecting anything when they were first added.
