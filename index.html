@@ -363,13 +363,18 @@
       </a>
     </div>
 
+    <!-- Same plate treatment as the frank version, so the page opens and
+         closes on the one surface that is not video. The trigger keeps its
+         .offers-trigger class: that is what script.js listens for. -->
     <div class="closing-line">
-      <p>Be transformed by what moves you</p>
-      <p class="closing-line-cta">
-        <button type="button" class="inline-link-button offers-trigger" id="offers-trigger" aria-haspopup="dialog" aria-controls="offers-modal">
-          Click Here to See Suite of Offers
-        </button>
-      </p>
+      <div class="closing-plate">
+        <p>Be transformed by what moves you</p>
+        <p class="closing-line-cta">
+          <button type="button" class="closing-cta offers-trigger" id="offers-trigger" aria-haspopup="dialog" aria-controls="offers-modal">
+            Click Here to See Suite of Offers
+          </button>
+        </p>
+      </div>
     </div>
 
     <dialog id="offers-modal" class="modal modal--offers">
