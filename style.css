@@ -1528,3 +1528,21 @@ body {
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   The pandicular section
+   --------------------------------------------------------------------------
+   What is left on the homepage of three sections that used to sit here:
+   "Movement is Life", the Belle Histoire retrospective and "ALWAYS on BEAT
+   and in the POCKET". All of their copy now lives at /movement/.
+
+   .content section already supplies the column width and the padding, and
+   .content p the colour, so there is very little to add. The prefix is
+   still needed on the link: .content a (0-1-1) would otherwise outrank a
+   bare .pandicular-link (0-1-0) and keep its own weight.
+   -------------------------------------------------------------------------- */
+.content .pandicular-link {
+  margin-top: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}

@@ -39,6 +39,16 @@ manager, framework, or test suite**.
   merely unlinked. Changing the copy or rotating the key means re-encrypting;
   the plaintext is not stored here. It is also the one page that does NOT
   work from `file://`, because Web Crypto needs https or localhost.
+- `movement/` and `techno-reclamation/` — the two long reads, added
+  2026-12-09. Plain HTML: no config and no renderer, unlike `styling/` and
+  `weddings/`. They share `prose.css` and `prose.js` at the repo root —
+  `prose.js` is only the homepage's `updateScrollProgress`, which these
+  pages would otherwise have nothing to set, leaving the nav plate stuck.
+  `/movement/` ("A Pandicular Practice") holds the whole movement story in
+  five chapters: it absorbed the homepage's "Movement is Life" banner, the
+  Belle Histoire retrospective and "ALWAYS on BEAT and in the POCKET", which
+  are all gone from `index.html`. Keep the practice described as **built
+  around** or **inspired by** pandiculation — never "scientifically proven".
 - `styling/` — the "Styled in Motion" styling service line at `/styling/`.
   Same shape as `mgw/`: a config file holds every string and price, a
   renderer builds the page, and a stylesheet layers on top of `style.css`.
@@ -75,9 +85,16 @@ manager, framework, or test suite**.
 - **Modals are native `<dialog>` elements** opened with `.showModal()`. Every
   one follows the same pattern in `script.js`: a trigger listener, a close-button
   listener, and a backdrop click handler that closes when `event.target` is the
-  dialog itself. The four are `books-modal`, `movement-modal`,
-  `techno-reclamation-modal` and `offers-modal`. Reuse this pattern rather than
-  building custom overlays — it gives a focus trap and Escape handling for free.
+  dialog itself. Two remain: `books-modal` and `offers-modal`. (`movement-modal`
+  and `techno-reclamation-modal` were retired on 2026-12-09 — their essays
+  became `/movement/` and `/techno-reclamation/`.) Reuse this pattern rather
+  than building custom overlays — it gives a focus trap and Escape handling
+  for free.
+- **The Suite of Offers has an address: `/index.html#offers`.** The modal is
+  opened by JavaScript, so it had none, and the long-read pages could not
+  link to it. `script.js` now opens it when the page loads with that hash and
+  clears the hash afterwards, so Back and reload behave. Link to it from any
+  page rather than rebuilding the modal.
 - **Triggers that wrap a heading are `role="button"` divs**, not real buttons,
   so they need an explicit `keydown` handler for Enter/Space alongside `click`
   (see `#movement-trigger`). Inline text triggers use
@@ -145,6 +162,13 @@ Some files at the root are **not referenced by the site** and should be left
 alone: `portrait.jpg`, `Kyle_Patrick_CV_2026.pdf`, and the `book covers/`
 folder (note the space — these are the raw downloads; the site uses the
 hyphenated `book-covers/`).
+
+### `sitemap.xml`
+
+Hand-maintained — there is no build step to generate it. Add a page to the
+site and add it here. **`/awareness/` is deliberately absent**: that page is
+unlisted, sends `noindex`, and its copy is encrypted behind a key that lives
+in the link fragment. Listing it would undo all three.
 
 ## Other files
 

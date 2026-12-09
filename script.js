@@ -29,81 +29,6 @@ window.addEventListener("scroll", updateScrollProgress, { passive: true });
 window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 
-// Techno Reclamation pop-up: opens on the "survival guide" line, closes via
-// its own button or a click on the backdrop.
-const technoTrigger = document.getElementById("techno-reclamation-trigger");
-const technoModal = document.getElementById("techno-reclamation-modal");
-const technoClose = document.getElementById("techno-reclamation-close");
-
-if (technoTrigger && technoModal) {
-  technoTrigger.addEventListener("click", () => technoModal.showModal());
-}
-if (technoClose && technoModal) {
-  technoClose.addEventListener("click", () => technoModal.close());
-}
-if (technoModal) {
-  technoModal.addEventListener("click", (event) => {
-    if (event.target === technoModal) technoModal.close();
-  });
-}
-
-// Belle Histoire pop-up: "Movement is Life" banner is a role="button" div
-// (not a real <button>, since it wraps an <h2>), so it needs a keydown
-// handler too, matching native button Enter/Space activation.
-const movementTrigger = document.getElementById("movement-trigger");
-const movementModal = document.getElementById("movement-modal");
-const movementClose = document.getElementById("movement-close");
-
-if (movementTrigger && movementModal) {
-  movementTrigger.addEventListener("click", () => movementModal.showModal());
-  movementTrigger.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      movementModal.showModal();
-    }
-  });
-}
-if (movementClose && movementModal) {
-  movementClose.addEventListener("click", () => movementModal.close());
-}
-if (movementModal) {
-  movementModal.addEventListener("click", (event) => {
-    if (event.target === movementModal) movementModal.close();
-  });
-}
-
-// Shimmer sweep on the "Movement is Life" banner: fires 2s after every
-// second mouse-move/scroll "gesture" (continuous movement is throttled down
-// to one counted gesture per second so a single drag/scroll doesn't rack up
-// several), alternating between the rolling and racing animation styles.
-const shimmerRoll = document.querySelector("#movement-trigger .shimmer-arrow--roll");
-const shimmerRace = document.querySelector("#movement-trigger .shimmer-arrow--race");
-if (shimmerRoll && shimmerRace) {
-  let gestureCount = 0;
-  let gestureThrottled = false;
-  let useRacing = false;
-
-  function countGesture() {
-    if (gestureThrottled) return;
-    gestureThrottled = true;
-    setTimeout(() => { gestureThrottled = false; }, 1000);
-
-    gestureCount++;
-    if (gestureCount % 2 === 0) {
-      setTimeout(() => {
-        const arrow = useRacing ? shimmerRace : shimmerRoll;
-        const animationClass = useRacing ? "shimmer-racing" : "shimmer-rolling";
-        arrow.classList.remove("shimmer-rolling", "shimmer-racing");
-        void arrow.offsetWidth; // restart animation if still running
-        arrow.classList.add(animationClass);
-        useRacing = !useRacing;
-      }, 2000);
-    }
-  }
-
-  window.addEventListener("mousemove", countGesture, { passive: true });
-  window.addEventListener("scroll", countGesture, { passive: true });
-}
 
 // Two Books pop-up: same open/close pattern as the Techno Reclamation one.
 const booksTrigger = document.getElementById("books-trigger");
@@ -141,6 +66,18 @@ if (offersModal) {
   offersModal.addEventListener("click", (event) => {
     if (event.target === offersModal) offersModal.close();
   });
+}
+
+// Open the Suite of Offers straight from a link, so other pages can point
+// at it: /index.html#offers. The modal is opened by JavaScript and has no
+// address of its own, which is why the long-read pages could not link to it
+// before. Same idea as ?mgw on the campaign pop-up.
+//
+// The hash is cleared afterwards with replaceState so a reload, or a tap on
+// Back, does not re-open the modal unexpectedly.
+if (offersModal && window.location.hash === "#offers") {
+  offersModal.showModal();
+  history.replaceState(null, "", window.location.pathname + window.location.search);
 }
 
 // Top banner: clicking it jumps to the bottom of the page and opens the

@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Long-read pages — /movement/ and /techno-reclamation/
+   ==========================================================================
+   Loaded after style.css, which already supplies the palette, the type
+   scale, the nav, the footer, the blur layer and the modal components.
+   Nothing new is invented here: this file only lays out a reading page.
+
+   Every rule is prefixed with .prose-content, because style.css sets
+   `.content p` (0-1-1), `.content p + p` (0-1-2) and `.content section`
+   (0-1-1) on everything inside <main class="content">. A bare .prose-thing
+   (0-1-0) loses to all three and reads as "my CSS did nothing" — the trap
+   CLAUDE.md warns about. Prefixing makes these 0-2-0 or better.
+   ========================================================================== */
+
+/* ---- Page head ---- */
+.content .prose-head {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 7rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.prose-kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #cfcfcf;
+}
+
+.content .prose-title {
+  margin-top: 0.8rem;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.content .prose-standfirst {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #e2e2e2;
+}
+
+/* ---- Chapters ---- */
+.content .prose-chapter {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* The chapter number and name, e.g. "Chapter 2 · Contract". Set apart from
+   the heading itself so the three-beat spine (contract, lengthen, release)
+   can be read straight down the page. */
+.prose-chapter-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #cfcfcf;
+}
+
+.content .prose-chapter h2 {
+  margin-top: 0.6rem;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+  font-weight: 300;
+  /* Chapter 4 keeps its original long title, "ALWAYS on BEAT and in the
+     POCKET", which runs to three lines on a phone. Balanced wrapping evens
+     those lines instead of stranding one word on the last. */
+  text-wrap: balance;
+}
+
+.content .prose-title,
+.content .prose-standfirst {
+  text-wrap: balance;
+}
+
+/* ---- Credits ----
+   Venues and productions, set smaller than the prose because they are a
+   list of facts rather than part of the voice. The left rule marks them as
+   an aside without needing a box. */
+.content .prose-credits {
+  margin-top: 1.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(245, 245, 245, 0.22);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #cfcfcf;
+}
+
+.prose-credits-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(207, 207, 207, 0.75);
+}
+
+/* ---- Onward links ---- */
+.content .prose-next {
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+
+/* The pair of buttons closing the movement page. */
+.content .prose-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* ---- Back links, at the foot of each long read ---- */
+.content .prose-back {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+/* A hairline between chapters, so the page reads as a sequence rather than
+   one unbroken column. Not after the last one. */
+.prose-chapter + .prose-chapter {
+  border-top: 1px solid rgba(245, 245, 245, 0.12);
+}
+
+@media (min-width: 48rem) {
+  .content .prose-head {
+    padding-top: 9rem;
+  }
+
+  .content .prose-chapter {
+    padding: 4rem 1.5rem;
+  }
+}
