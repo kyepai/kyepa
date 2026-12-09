@@ -106,21 +106,25 @@
   font-weight: 600;
 }
 
-/* The pair of buttons closing the movement page. */
+/* The pair of buttons closing the movement page, centred under the copy. */
 .content .prose-cta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
   margin-top: 1.75rem;
 }
 
-/* ---- Back links, at the foot of each long read ---- */
+/* ---- Back links, at the foot of each long read ----
+   Pushed to the right: the way out sits opposite the way in, and it stops
+   competing with the chapter text that runs down the left. */
 .content .prose-back {
   max-width: 720px;
   margin: 0 auto;
   padding: 1rem 1.5rem 4rem;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 1.25rem;
   font-size: 0.9rem;
 }
