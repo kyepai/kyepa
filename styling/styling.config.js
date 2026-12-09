@@ -332,7 +332,7 @@ window.STYLING_CONFIG = {
       bonusLabel: "Included",
       /* Button label on a card that doesn't set its own `cta`. Every one
          of them scrolls to the form and preselects that offer in it. */
-      ctaDefault: "Talk to Me About This",
+      ctaDefault: "Text Me…",
       /* TODO(Kyle): confirm all four before launch. */
       note: "Indicative pricing. Every project gets a proper quote first.",
 

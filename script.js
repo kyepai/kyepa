@@ -191,7 +191,7 @@ if (homeStylingMount && stylingOffers && stylingOffers.items) {
     } else {
       cta.href = "styling/index.html?offer=" +
         encodeURIComponent(item.name || "") + "#styling-waitlist";
-      cta.textContent = "Talk to Me About This";
+      cta.textContent = "Text Me…";
     }
     ctaLine.appendChild(cta);
     wrap.appendChild(ctaLine);
