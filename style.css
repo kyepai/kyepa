@@ -1547,12 +1547,17 @@ body {
   padding: 5rem 1.5rem;
 }
 
+/* Heading and the link out are centred; the three paragraphs between them
+   stay left-aligned, because centred body copy is harder to read down a
+   640px column. The portrait below is centred by its own auto margins. */
 .content .pandicular h2 {
+  text-align: center;
   text-wrap: balance;
 }
 
 .content .pandicular-link {
   margin-top: 1.75rem;
+  text-align: center;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
