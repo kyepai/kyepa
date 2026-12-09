@@ -170,6 +170,32 @@ if (homeStylingMount && stylingOffers && stylingOffers.items) {
 
     wrap.appendChild(name);
     wrap.appendChild(body);
+
+    // Every offer here is actionable. A link card (Ceremonies & Stage) goes
+    // to its own page; the rest go to the styling page's form, carrying the
+    // offer name in ?offer= so it arrives already chosen. styling.js reads
+    // that parameter — see the deep-link block there.
+    const ctaLine = document.createElement("p");
+    ctaLine.className = "offer-cta-line";
+    const cta = document.createElement("a");
+    cta.className = "offer-cta";
+    if (item.link) {
+      // The config's links are written relative to /styling/, and this modal
+      // sits at the site root. A leading ../ means "up to the root", so it
+      // just comes off; anything else is inside /styling/ and needs the
+      // directory putting back on.
+      cta.href = item.link.startsWith("../")
+        ? item.link.slice(3)
+        : "styling/" + item.link;
+      cta.textContent = item.cta || "See More";
+    } else {
+      cta.href = "styling/index.html?offer=" +
+        encodeURIComponent(item.name || "") + "#styling-waitlist";
+      cta.textContent = "Talk to Me About This";
+    }
+    ctaLine.appendChild(cta);
+    wrap.appendChild(ctaLine);
+
     list.appendChild(wrap);
   });
 

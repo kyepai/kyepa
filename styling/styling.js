@@ -1042,6 +1042,50 @@ function render() {
   // Match the homepage's barely-moving background.
   const video = document.querySelector(".bg-video-a");
   if (video) video.playbackRate = 0.4;
+
+  arriveFromOfferLink();
+}
+
+/* --------------------------------------------------------------------------
+   Arriving from the homepage's Suite of Offers
+   --------------------------------------------------------------------------
+   Those links look like styling/index.html?offer=Style%20Sprint#styling-waitlist.
+   Two things have to happen here that would not happen on their own:
+
+   1. The browser handles #styling-waitlist the instant the HTML parses — but
+      this page is built by JavaScript, so at that moment the form does not
+      exist yet and the jump silently does nothing. Hence the scroll below,
+      run after render().
+   2. ?offer= names the offer that was clicked. Preselecting it is the same
+      courtesy the on-page CTAs already pay (see ctaLink): nobody should have
+      to answer a question their click already answered.
+
+   The parameter is dropped from the address afterwards, so a reload or a
+   shared link is not stuck on one offer.
+   -------------------------------------------------------------------------- */
+function arriveFromOfferLink() {
+  const params = new URLSearchParams(window.location.search);
+  const offer = params.get("offer");
+
+  if (offer) {
+    const select = document.getElementById("sl-interest");
+    if (select && [...select.options].some((o) => o.value === offer)) {
+      select.value = offer;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    params.delete("offer");
+    const query = params.toString();
+    history.replaceState(null, "",
+      window.location.pathname + (query ? `?${query}` : "") + window.location.hash);
+  }
+
+  if (window.location.hash === "#styling-waitlist") {
+    const target = document.getElementById("styling-waitlist");
+    if (target) {
+      const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: motionOK ? "smooth" : "auto", block: "start" });
+    }
+  }
 }
 
 render();

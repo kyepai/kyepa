@@ -1629,3 +1629,78 @@ body {
   border-radius: 8px;
   opacity: 0.88;
 }
+
+/* --------------------------------------------------------------------------
+   Actions inside the Suite of Offers
+   --------------------------------------------------------------------------
+   The modal used to be a price list with one text link at the very bottom,
+   after a long scroll. Every offer now carries its own way to act, and the
+   free call closes it as the primary one.
+
+   This modal is plated cream (#f4f1df) with black text, so these are dark
+   on light — the inverse of the buttons everywhere else on the site.
+   -------------------------------------------------------------------------- */
+.offer-cta-line {
+  margin-top: 0.7rem;
+}
+
+.offer-cta {
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  color: #1c1a17;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.offer-cta:hover,
+.offer-cta:focus-visible {
+  background: #1c1a17;
+  border-color: #1c1a17;
+  color: #f4f1df;
+}
+
+.offer-cta:focus-visible {
+  outline: 2px solid #1c1a17;
+  outline-offset: 2px;
+}
+
+/* The one filled button in the modal. Filled because it is the front door:
+   the Discovery Call is free, so it is the action with no reason not to. */
+.offer-primary-line {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.offer-primary {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  border: 1px solid #1c1a17;
+  border-radius: 999px;
+  background: #1c1a17;
+  color: #f4f1df;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.offer-primary:hover,
+.offer-primary:focus-visible {
+  background: transparent;
+  color: #1c1a17;
+}
+
+.offer-primary:focus-visible {
+  outline: 2px solid #1c1a17;
+  outline-offset: 3px;
+}
+
+.modal--offers .offer-note {
+  text-align: center;
+}
