@@ -185,6 +185,15 @@ a little camp. When editing copy, match the surrounding register rather than
 flattening it into marketing language. The campaign in `mgw/` keeps all its
 strings in `mgw/mgw.config.js` rather than in markup.
 
+**The five phases of the Life Experience Design Sprint are Map, Decide,
+Design, Prototype, Test**, in that order. Settled 2026-12-10 — before that
+the Suite of Offers said "Map, Diverge, Decide, Prototype, Test" and the new
+"How I Work" section said "Map, Locate, Design, Prototype, Test", which gave
+a reader two different answers. They are named in two places in
+`index.html`: the opening paragraph of the `offers-modal`, and the
+`.how-method` list in the "How I Work" section. Change one and change the
+other.
+
 ## Git workflow
 
 - The user is a novice programmer — explain git/CLI actions in plain terms as
